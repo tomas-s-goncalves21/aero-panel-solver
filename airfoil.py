@@ -3,15 +3,15 @@ import matplotlib.pyplot as plt
 
 def naca4(m, p, t, N): 
 
-    # Coding of the drawing of the NACA 0012 airfoil 
+    # Coding of the drawing of the NACA4 airfoil 
 
-    #Meaning of the "0012\" in the NACA 0012 airfoil:
+    #Meaning of the "0012\" in the NACA4 airfoil:
 
-    # 0: Maximum camber = 0% of the chord length                    (m=0.00)
+    # m: Maximum camber = % of the chord length                    
 
-    # 0: Position of maximum camber = 0% of the chord length        (p=0.00)
+    # p: Position of maximum camber = % of the chord length        
 
-    # 12: Maximum thickness = 12% of the chord length               (t=0.12)
+    # t: Maximum thickness = % of the chord length               
 
 
     # Create an array of x values from 0 to 1 (chord length) with small gaps between them to create the leading edge and trailing edge of the airfoil
@@ -23,7 +23,7 @@ def naca4(m, p, t, N):
 
     yt = 5*t*(0.2969*np.sqrt(x) - 0.1260*x - 0.3516*x**2 + 0.2843*x**3 - 0.1036*x**4)
 
-    # Calculate the camber line and its slope - zero for the NACA 0012 airfoil or other NACA airfoils with non-zero camber
+    # Calculate the camber line and its slope for NACA airfoils with non-zero camber or equal to zero
 
     if m == 0:
 
