@@ -7,11 +7,11 @@ def naca4(m, p, t, N):
 
     #Meaning of the "0012\" in the NACA 0012 airfoil:
 
-    # 0: Maximum camber = 0% of the chord length                    (m=0.00)
+    # m: Maximum camber = 0% of the chord length                    
 
-    # 0: Position of maximum camber = 0% of the chord length        (p=0.00)
+    # p: Position of maximum camber = 0% of the chord length        
 
-    # 12: Maximum thickness = 12% of the chord length               (t=0.12)
+    # t: Maximum thickness = 12% of the chord length               
 
 
     # Create an array of x values from 0 to 1 (chord length) with small gaps between them to create the leading edge and trailing edge of the airfoil
@@ -21,7 +21,7 @@ def naca4(m, p, t, N):
 
     # Calculate the thickness distribution using the NACA 4-digit airfoil formula
 
-    yt = 5*t*(0.2969*np.sqrt(x) - 0.1260*x - 0.3516*x**2 + 0.2843*x**3 - 0.1015*x**4)
+    yt = 5*t*(0.2969*np.sqrt(x) - 0.1260*x - 0.3516*x**2 + 0.2843*x**3 - 0.1036*x**4)
 
     # Calculate the camber line and its slope - zero for the NACA 0012 airfoil or other NACA airfoils with non-zero camber
 
