@@ -25,18 +25,30 @@ x = (1-np.cos(beta))/2 # x values from 0 to 1
 
 yt = 5*t*(0.2969*np.sqrt(x) - 0.1260*x - 0.3516*x**2 + 0.2843*x**3 - 0.1015*x**4)
 
-# Calculate the camber line and its slope - zero for the NACA 0012 airfoil
+# Calculate the camber line and its slope - zero for the NACA 0012 airfoil or other NACA airfoils with non-zero camber
 
-yc = np.zeros_like(x)  # Camber line is zero for NACA 0012
-dyc = np.zeros_like(x)  # Slope of the camber line is also zero for NACA 0012
+if m == 0:
 
-yu = yt
-yd = -yt
+    yc = np.zeros_like(x)  # Camber line is zero for NACA 0012
+    dyc = np.zeros_like(x)  # Slope of the camber line is also zero for NACA 0012
+
+else: 
+    yc = np.where(x < p, m/p**2 * (2*p*x - x**2), m/(1-p)**2 * ((1-2*p) + 2*p*x - x**2))
+    dyc = np.where(x < p, 2*m/p**2 * (p - x), 2*m/(1-p)**2 * (p - x))   
+
+# Calculate the angle of the camber line at each point
+
+tetha = np.arctan(dyc)
+
+# Calculate the coordinates of the upper and lower surfaces of the airfoil
+
+yu = yc + yt*np.cos(tetha)
+yd = yc - yt*np.cos(tetha)
 
 # Defining the upper and lower surfaces of the airfoil
 
-xu = x
-xl = x
+xu = x - yt*np.sin(tetha)
+xl = x + yt*np.sin(tetha)
 
 #Plotting the airfoil
 plt.figure(figsize=(10, 5))
