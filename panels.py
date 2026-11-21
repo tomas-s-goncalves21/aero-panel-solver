@@ -35,7 +35,7 @@ def panel_geometry(X, Y):
 #Plot the geometry of the panel
 
 if __name__ == "__main__":
-    X, Y = naca4(0, 0, 0.12, 30)
+    X, Y = naca4(0, 0, 0.12, 100)
     X_c, Y_c, s, theta, nx, ny, tx, ty = panel_geometry(X, Y)
 
     print("Número de painéis:", len(s))   # 29
