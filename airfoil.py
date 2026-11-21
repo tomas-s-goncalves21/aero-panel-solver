@@ -53,17 +53,19 @@ def naca4(m, p, t, N):
 
     return X, Y
 
-X, Y = naca4(0.02, 0.4, 0.12, 100)
+if __name__ == "__main__":
 
-    #Plotting the airfoil
-plt.figure(figsize=(10, 5))
-plt.plot(X, Y, 'r--', label='Airfoil Surface')
-plt.plot(X[0], Y[0], 'gs', label='Trailing Edge')
-plt.xlabel('x/c')
-plt.ylabel('y/c')
-plt.title('NACA 0012 Airfoil')
-plt.legend()
-plt.axis('equal')
-plt.show()
+    X, Y = naca4(0.02, 0.4, 0.12, 100)
+
+        #Plotting the airfoil
+    plt.figure(figsize=(10, 5))
+    plt.plot(X, Y, 'r--', label='Airfoil Surface')
+    plt.plot(X[0], Y[0], 'gs', label='Trailing Edge')
+    plt.xlabel('x/c')
+    plt.ylabel('y/c')
+    plt.title('NACA 0012 Airfoil')
+    plt.legend()
+    plt.axis('equal')
+    plt.show()
 
 
