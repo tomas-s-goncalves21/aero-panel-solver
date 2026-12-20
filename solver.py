@@ -51,3 +51,19 @@ if __name__ == "__main__":
     print("Forma de A:", A.shape)                  # (50, 50)  → 49 painéis + 1
     print("Diagonal:", A[0, 0], A[10, 10])         # 0.5  0.5
     print("Há NaN?", np.isnan(A).any())           # False
+
+def solve_system(A, b, s):
+    N = len(s)
+    sol = np.linalg.solve(A, b)                   # Solving the linear System Ax = b
+
+    sigma = sol[:N]
+    gamma = sol[N]
+
+    Gamma = gamma * sum(s)  # Total circulation
+    CL = 2 * Gamma           # Lift coefficient
+
+    return sigma, gamma, CL
+
+if __name__ == "__main__":
+    sigma, gamma, CL = solve_system(A, b, s)
+    print("CL a 5°:", CL)
