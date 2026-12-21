@@ -5,10 +5,10 @@ from panels import panel_geometry
 from solver import build_system, solve_system, compute_Cp
 
 #_________________________________ NACA PROFILES _________________________________________
-m, p, t = 0, 0, 0.12
-N = 50 
+m, p, t = 0.02, 0.4, 0.12
+N = 100 
 alpha = 5
-name =  f"NACA {m}{p}{int(t*100)}"
+name =  f"NACA {int(m*100)}{int(p*10)}{int(t*100)}"
 #________________________________________PROFILES AND PANELS________________________________________________
 
 X, Y = naca4(m, p, t, N)
@@ -27,8 +27,8 @@ print(f"  CL (pressão):    {CL_p:.3f}")
 #________________________________________ SLOPE CL VS ALPHA ___________________________________________
 alphas = np.arange(-5, 16, 1)
 CLs = []
-for alpha in alphas:
-    A, b, At, Bt = build_system(X, Y, Xc, Yc, s, theta, nx, ny, tx, ty, alpha)
+for a in alphas:
+    A, b, At, Bt = build_system(X, Y, Xc, Yc, s, theta, nx, ny, tx, ty, a)
     sigma, gamma, CL = solve_system(A, b, s)
     CLs.append(CL)
 
