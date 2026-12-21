@@ -46,7 +46,7 @@ def build_system(X, Y, X_c, Y_c, s, theta, nx, ny, tx, ty, alpha_deg):
 if __name__ == "__main__":
     X, Y = naca4(0, 0, 0.12, 50)
     X_c, Y_c, s, theta, nx, ny, tx, ty = panel_geometry(X, Y)
-    A, b, At, Bt = build_system(X, Y, X_c, Y_c, s, theta, nx, ny, tx, ty, 5)
+    A, b, At, Bt = build_system(X, Y, X_c, Y_c, s, theta, nx, ny, tx, ty, 10)
 
     print("Forma de A:", A.shape)                  # (50, 50)  → 49 painéis + 1
     print("Diagonal:", A[0, 0], A[10, 10])         # 0.5  0.5
@@ -66,4 +66,4 @@ def solve_system(A, b, s):
 
 if __name__ == "__main__":
     sigma, gamma, CL = solve_system(A, b, s)
-    print("CL a 5°:", CL)
+    print("CL a 10°:", CL)
