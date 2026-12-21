@@ -42,16 +42,6 @@ def build_system(X, Y, X_c, Y_c, s, theta, nx, ny, tx, ty, alpha_deg):
 
     return A, b, At, Vt
 
-
-if __name__ == "__main__":
-    X, Y = naca4(0, 0, 0.12, 50)
-    X_c, Y_c, s, theta, nx, ny, tx, ty = panel_geometry(X, Y)
-    A, b, At, Bt = build_system(X, Y, X_c, Y_c, s, theta, nx, ny, tx, ty, 10)
-
-    print("Forma de A:", A.shape)                  # (50, 50)  → 49 painéis + 1
-    print("Diagonal:", A[0, 0], A[10, 10])         # 0.5  0.5
-    print("Há NaN?", np.isnan(A).any())           # False
-
 def solve_system(A, b, s):
     N = len(s)
     sol = np.linalg.solve(A, b)                   # Solving the linear System Ax = b
@@ -64,6 +54,45 @@ def solve_system(A, b, s):
 
     return sigma, gamma, CL
 
-if __name__ == "__main__":
+def compute_Cp (At, Bt, sigma, gamma, s, nx, ny, tx, ty, alpha_deg):
+    alpha = np.radians(alpha_deg)  # Convert angle of attack to radians
+
+    Vt = At @ sigma + Bt * gamma + np.cos(alpha) * tx + np.sin(alpha) * ty
+    Cp = 1 - Vt**2  # Pressure coefficient
+
+    Fx = -np.sum(Cp * s * nx)  # Force in x-direction
+    Fy = -np.sum(Cp * s * ny)  # Force in y-direction
+
+    Cl_p = Fy * np.cos (alpha) - Fx * np.sin(alpha)  # Lift coefficient from pressure distribution
+
+    return Vt, Cp, Cl_p
+
+if __name__ == "__main__": #Testing the solver and Cp computation
+    import matplotlib.pyplot as plt
+
+    
+    X, Y = naca4(0, 0, 0.12, 50)
+    X_c, Y_c, s, theta, nx, ny, tx, ty = panel_geometry(X, Y)
+
+    
+    for a in [0, 5, 10]:
+        A, b, At, Bt = build_system(X, Y, X_c, Y_c, s, theta, nx, ny, tx, ty, a)
+        sigma, gamma, CL = solve_system(A, b, s)
+        print(f"CL a {a}°: {CL:.3f}")
+
+    
+    alpha = 5
+    A, b, At, Bt = build_system(X, Y, X_c, Y_c, s, theta, nx, ny, tx, ty, alpha)
     sigma, gamma, CL = solve_system(A, b, s)
-    print("CL a 10°:", CL)
+    Vt, Cp, CL_p = compute_Cp(At, Bt, sigma, gamma, s, nx, ny, tx, ty, alpha)
+    print("CL (circulação):", round(CL, 3))
+    print("CL (pressão):   ", round(CL_p, 3))
+
+    N = len(s)
+    plt.plot(X_c[N//2:], Cp[N//2:], 'b-', label='Upper surface')
+    plt.plot(X_c[:N//2], Cp[:N//2], 'r-', label='Lower surface')
+    plt.gca().invert_yaxis()
+    plt.xlabel('x/c'); plt.ylabel('Cp')
+    plt.title(f'NACA 0012, α = {alpha}°')
+    plt.legend(); plt.grid(True)
+    plt.show()
