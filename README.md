@@ -46,22 +46,35 @@ Effect of the number of panels, NACA 0012 at 5°:
 ## How to run
 
 ```
-pip install numpy matplotlib
+pip install -r requirements.txt
 python main.py
 ```
 
 The airfoil, number of points and angle of attack are set at the top of `main.py`. For the NACA 0012 results above, use `m, p, t = 0, 0, 0.12`.
 
-## Files
+## Repository structure
 
-| File | Purpose |
-|---|---|
-| `main.py` | Runs the full analysis and plots the results |
-| `airfoil.py` | NACA 4-digit airfoil coordinates |
-| `panels.py` | Panel midpoints, lengths, angles, normals and tangents |
-| `panel_influence_function.py` | Velocity induced by one source and vortex panel |
-| `solver.py` | Builds and solves the linear system, computes Cp and CL |
-| `naca0012.py` | First standalone script that draws the NACA 0012 |
+```
+aero-panel-solver/
+├── main.py                          Runs the full analysis and plots the results
+├── panel_method/
+│   ├── airfoil.py                   NACA 4-digit airfoil coordinates
+│   ├── panels.py                    Panel midpoints, lengths, angles, normals and tangents
+│   ├── panel_influence_function.py  Velocity induced by one source and vortex panel
+│   └── solver.py                    Builds and solves the linear system, computes Cp and CL
+├── examples/
+│   └── naca0012.py                  First standalone script that draws the NACA 0012
+├── validation/
+│   └── channel_flow/                Laminar channel flow in Ansys Fluent
+├── images/                          Figures used in this README
+└── requirements.txt                 Python packages needed
+```
+
+Each file in `panel_method` has a small test that can be run from the main folder, for example:
+
+```
+python -m panel_method.solver
+```
 
 ## Limitations
 

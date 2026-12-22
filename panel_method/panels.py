@@ -1,6 +1,6 @@
 import numpy as np
 import matplotlib.pyplot as plt
-from airfoil import naca4
+from panel_method.airfoil import naca4
 
 #Define the geometry of the panel
  
