@@ -1,8 +1,8 @@
 import numpy as np
 import matplotlib.pyplot as plt
-from airfoil import naca4
-from panels import panel_geometry
-from solver import build_system, solve_system, compute_Cp
+from panel_method.airfoil import naca4
+from panel_method.panels import panel_geometry
+from panel_method.solver import build_system, solve_system, compute_Cp
 
 #_________________________________ NACA PROFILES _________________________________________
 m, p, t = 0.02, 0.4, 0.12

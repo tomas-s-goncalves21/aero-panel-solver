@@ -1,7 +1,7 @@
 import numpy as np
-from airfoil import naca4
-from panels import panel_geometry
-from panel_influence_function import panel_influence
+from panel_method.airfoil import naca4
+from panel_method.panels import panel_geometry
+from panel_method.panel_influence_function import panel_influence
 
 def build_system(X, Y, X_c, Y_c, s, theta, nx, ny, tx, ty, alpha_deg):
 
